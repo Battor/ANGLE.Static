@@ -17,7 +17,9 @@ env:
 
 jobs:
   build:
-    runs-on: windows-2025
+    # windows-2025 镜像已换装 VS 18，而 chromium/7151 的 vs_toolchain.py 只支持到
+    # VS 17（2022）；退回 windows-2022 复现上游已验证的构建环境。
+    runs-on: windows-2022
     permissions:
       id-token: write
       attestations: write
@@ -25,6 +27,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      # args.gn 要求 windows_sdk_version = 10.0.26100.0，windows-2022 镜像未预装，
+      # 必须在 setup（VsDevCmd 环境探测）之前装好
+      - run: winget install --id Microsoft.WindowsSDK.10.0.26100 --accept-package-agreements --accept-source-agreements --disable-interactivity
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/build
       - uses: ./.github/actions/deploy
