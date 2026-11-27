@@ -8,6 +8,7 @@ on:
       - "BUILD.gn"
       - "patch/**"
       - "nuget/**"
+  workflow_dispatch:
 defaults:
   run:
     shell: nu {0}
