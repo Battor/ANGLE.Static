@@ -27,11 +27,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
-      # args.gn 要求 windows_sdk_version = 10.0.26100.0，windows-2022 镜像未预装，
-      # 必须在 setup（VsDevCmd 环境探测）之前装好
-      # 此步在 setup（安装 nushell）之前执行，不能用全局默认的 nu shell
-      - run: winget install --id Microsoft.WindowsSDK.10.0.26100 --accept-package-agreements --accept-source-agreements --disable-interactivity
-        shell: pwsh
+      # 镜像已预装 SDK 10.0.26100.0（args.gn 要求的版本），无需额外安装
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/build
       - uses: ./.github/actions/deploy
